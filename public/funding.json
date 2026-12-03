@@ -19,8 +19,7 @@
         "url": "https://tus.io/implementations"
       },
       "repositoryUrl": {
-        "url": "https://github.com/tus",
-        "wellKnown": "https://github.com/tus/tus-resumable-upload-protocol/blob/main/.well-known/funding-manifest-urls"
+        "url": "https://github.com/tus"
       },
       "licenses": ["mit"],
       "tags": [
@@ -44,8 +43,7 @@
         "url": "https://tus.io/implementations"
       },
       "repositoryUrl": {
-        "url": "https://github.com/tusdotnet/tusdotnet",
-        "wellKnown": "https://github.com/tusdotnet/tusdotnet/blob/master/.well-known/funding-manifest-urls"
+        "url": "https://github.com/tusdotnet/tusdotnet"
       },
       "licenses": ["mit"],
       "tags": ["http", "upload", "file", "resumable", "net", "server"]
