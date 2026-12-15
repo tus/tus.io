@@ -52,59 +52,79 @@
   "funding": {
     "channels": [
       {
-        "guid": "bank",
-        "type": "bank",
-        "description": "Will accept direct bank transfers. Please e-mail us for details."
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/tus",
+        "description": "Preferred: monthly or one-time sponsorship through GitHub Sponsors, paid out to Open Source Europe, which hosts the tus collective."
       },
       {
         "guid": "opencollective",
-        "type": "other",
+        "type": "payment-provider",
         "address": "https://opencollective.com/tus",
-        "description": "We accept donations through Open Collective."
+        "description": "Monthly or one-time contributions in EUR to the tus collective on Open Collective, hosted by Open Source Europe."
+      },
+      {
+        "guid": "bank",
+        "type": "bank",
+        "description": "Will accept direct bank transfers. Please e-mail us for details."
       }
     ],
     "plans": [
       {
-        "guid": "backer",
+        "guid": "supporter",
         "status": "active",
-        "name": "Backer",
-        "amount": 2,
-        "currency": "EUR",
+        "name": "Supporter",
+        "description": "For individuals and small teams who rely on tus. Also available as €25 a month on Open Collective.",
+        "amount": 25,
+        "currency": "USD",
         "frequency": "monthly",
-        "channels": ["opencollective"]
+        "channels": ["github-sponsors", "opencollective"]
       },
       {
         "guid": "bronze",
         "status": "active",
-        "name": "Bronze sponsor",
-        "amount": 25,
-        "currency": "EUR",
+        "name": "Bronze",
+        "description": "For small companies that build on tus. Also available as €100 a month on Open Collective.",
+        "amount": 100,
+        "currency": "USD",
         "frequency": "monthly",
-        "channels": ["opencollective"]
+        "channels": ["github-sponsors", "opencollective"]
       },
       {
         "guid": "silver",
         "status": "active",
-        "name": "Silver sponsor",
-        "amount": 100,
-        "currency": "EUR",
+        "name": "Silver",
+        "description": "For companies that ship tus in production. Also available as €350 a month on Open Collective.",
+        "amount": 350,
+        "currency": "USD",
         "frequency": "monthly",
-        "channels": ["opencollective"]
+        "channels": ["github-sponsors", "opencollective"]
       },
       {
         "guid": "gold",
         "status": "active",
-        "name": "Gold sponsor",
-        "amount": 500,
-        "currency": "EUR",
+        "name": "Gold",
+        "description": "For companies whose product depends on resumable uploads. Also available as €1,000 a month on Open Collective.",
+        "amount": 1000,
+        "currency": "USD",
         "frequency": "monthly",
-        "channels": ["opencollective"]
+        "channels": ["github-sponsors", "opencollective"]
+      },
+      {
+        "guid": "any-amount",
+        "status": "active",
+        "name": "Any amount",
+        "description": "Contribute any amount, once or monthly.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": ["github-sponsors", "opencollective"]
       },
       {
         "guid": "maintenance-ietf",
         "status": "active",
         "name": "Annual grant or anchor sponsorship",
-        "description": "For one funder, such as a grant program or an anchor sponsor, covering a year of maintainer time for tusd, tus-js-client and tus-node-server, interoperability with the IETF resumable uploads draft, and travel to IETF meetings. Partial amounts are welcome. Individuals and companies can use the monthly tiers instead.",
+        "description": "For one funder, such as a grant program or an anchor sponsor, covering a year of maintainer time for tusd, tus-js-client, tus-node-server, the mobile clients and tusdotnet, interoperability with the IETF resumable uploads draft, and travel to IETF meetings. Partial amounts are welcome. Individuals and companies can use the monthly tiers instead.",
         "amount": 50000,
         "currency": "USD",
         "frequency": "yearly",
