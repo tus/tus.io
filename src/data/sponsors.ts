@@ -10,8 +10,9 @@ export interface Sponsor {
 }
 
 /**
- * Sponsors whose tier includes a logo on tus.io (see the tiers on
- * https://github.com/sponsors/tus). Gold first, then Silver, then Bronze;
+ * Sponsors we show with a logo on tus.io. Tiers mention that a logo may be shown
+ * (https://github.com/sponsors/tus); recognition is at the project's discretion, as
+ * Open Source Europe requires, so no tier promises it. Gold first, then Silver, then Bronze;
  * keep the order within a tier by sponsorship start date.
  */
 export const sponsors: Sponsor[] = [
