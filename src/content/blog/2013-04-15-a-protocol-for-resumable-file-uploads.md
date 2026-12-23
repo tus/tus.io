@@ -1,5 +1,8 @@
 ---
 title: A protocol for resumable file uploads
+meta_description:
+  'Announcing version 0.1 of the tus protocol, which lets file uploads continue
+  after a network error instead of starting from the beginning.'
 author: felixge
 redirect_from: /blog/2013/04/15/a-protocol-for-resumable-file-uploads/
 date: 2013-04-15

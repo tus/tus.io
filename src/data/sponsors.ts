@@ -18,7 +18,7 @@ export interface Sponsor {
 export const sponsors: Sponsor[] = [
   {
     name: 'Transloadit',
-    url: 'https://transloadit.com',
+    url: 'https://transloadit.com/?utm_source=tus.io&utm_medium=referral&utm_campaign=sponsor',
     logo: transloaditLogo,
     tier: 'silver',
   },

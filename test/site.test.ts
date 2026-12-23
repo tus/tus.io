@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 
 const output = new URL('../dist/', import.meta.url)
@@ -92,4 +92,43 @@ await test('the current protocol retains the generated table of contents and hea
   assert.match(html, /href="#core-protocol"/)
   assert.match(html, /id="core-protocol"/)
   assert.match(html, /<option[^>]*selected[^>]*>1\.0\.x<\/option>/)
+})
+
+await test('every page has a unique meta description', async () => {
+  const pages = new Map<string, string>()
+  for (const file of await readdir(output, { recursive: true })) {
+    if (!file.endsWith('.html')) continue
+    const html = await readFile(new URL(file, output), 'utf8')
+    if (/http-equiv="refresh"/.test(html)) continue
+    const description = html.match(
+      /<meta name="description" content="([^"]+)"/,
+    )?.[1]
+    assert.ok(description, `${file} has a meta description`)
+    assert.equal(pages.get(description), undefined, `${file} is unique`)
+    pages.set(description, file)
+  }
+  assert.ok(pages.size > 30)
+})
+
+await test('llms.txt lists the official implementations as plain text', async () => {
+  const text = await readFile(new URL('llms.txt', output), 'utf8')
+  assert.match(text, /^# tus\n\n> /)
+  assert.match(text, /\[tusd\]\(https:\/\/github\.com\/tus\/tusd\)/)
+  assert.match(
+    text,
+    /\[tus-js-client\]\(https:\/\/github\.com\/tus\/tus-js-client\)/,
+  )
+  assert.doesNotMatch(text, /<[a-z]+>|undefined/)
+})
+
+await test('home page links to transloadit.com are attributed', async () => {
+  const html = await readFile(new URL('index.html', output), 'utf8')
+  const links = html.match(/href="https:\/\/transloadit\.com[^"]*"/g) ?? []
+  assert.equal(links.length, 5)
+  for (const link of links) assert.match(link, /utm_source=tus\.io/)
+})
+
+await test('implementation links can be measured', async () => {
+  const html = await readFile(new URL('implementations.html', output), 'utf8')
+  assert.match(html, /data-implementation="tusd"/)
 })

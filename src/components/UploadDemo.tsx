@@ -3,6 +3,7 @@ import ago from 's-ago'
 import { signal } from '@preact/signals'
 import { useCallback, useId } from 'preact/hooks'
 import type { ChangeEvent } from 'preact/compat'
+import { trackEvent } from '@/lib/trackEvent'
 import styles from './UploadDemo.module.css'
 import prettyBytes from 'pretty-bytes'
 import clsx from 'clsx'
@@ -16,6 +17,8 @@ const isUploadRunning = signal<boolean>(false)
 const isUploadComplete = signal<boolean>(false)
 const progressBarWidth = signal<string>(`0%`)
 const progress = signal<string>('')
+// Whether the current upload was continued after a pause, an error or a previous visit.
+let wasResumed = false
 
 export function UploadDemo() {
   const id = useId()
@@ -34,6 +37,7 @@ Details: ${error.message}
 Do you want to retry the upload?`
 
         if (window.confirm(text)) {
+          wasResumed = true
           upload.value?.start()
           return
         }
@@ -64,11 +68,13 @@ Do you want to retry the upload?`
     upload.value.options.onSuccess = () => {
       showUploadProgress.value = false
       isUploadComplete.value = true
+      if (wasResumed) trackEvent('Demo upload resumed successfully')
     }
 
     showPreviousUploads.value = false
     showUploadProgress.value = true
     isUploadRunning.value = true
+    trackEvent('Demo upload started')
     upload.value.start()
   }, [])
 
@@ -113,6 +119,7 @@ Do you want to retry the upload?`
         )
 
       upload.value = newUpload
+      wasResumed = false
       previousUploads.value = lastThreeHrsPrevUploads
 
       if (lastThreeHrsPrevUploads.length === 0) {
@@ -192,6 +199,7 @@ Do you want to retry the upload?`
                             void upload.value?.abort()
                             isUploadRunning.value = false
                           } else {
+                            wasResumed = true
                             upload.value?.start()
                             isUploadRunning.value = true
                           }
@@ -219,6 +227,7 @@ Do you want to retry the upload?`
                           upload.value?.resumeFromPreviousUpload(
                             previousUploads.value[0],
                           )
+                          wasResumed = true
                           startUpload()
                         }}
                       >
