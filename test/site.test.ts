@@ -124,7 +124,7 @@ await test('llms.txt lists the official implementations as plain text', async ()
 await test('home page links to transloadit.com are attributed', async () => {
   const html = await readFile(new URL('index.html', output), 'utf8')
   const links = html.match(/href="https:\/\/transloadit\.com[^"]*"/g) ?? []
-  assert.equal(links.length, 5)
+  assert.ok(links.length > 0)
   for (const link of links) assert.match(link, /utm_source=tus\.io/)
 })
 

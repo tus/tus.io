@@ -20,6 +20,12 @@ const progress = signal<string>('')
 // Whether the current upload was continued after a pause, an error or a previous visit.
 let wasResumed = false
 
+function continueUpload() {
+  // Without a URL the server does not know the upload yet, so this starts a new one.
+  if (upload.value?.url) wasResumed = true
+  upload.value?.start()
+}
+
 export function UploadDemo() {
   const id = useId()
 
@@ -37,8 +43,7 @@ Details: ${error.message}
 Do you want to retry the upload?`
 
         if (window.confirm(text)) {
-          wasResumed = true
-          upload.value?.start()
+          continueUpload()
           return
         }
       } else {
@@ -74,8 +79,8 @@ Do you want to retry the upload?`
     showPreviousUploads.value = false
     showUploadProgress.value = true
     isUploadRunning.value = true
-    trackEvent('Demo upload started')
     upload.value.start()
+    if (!wasResumed) trackEvent('Demo upload started')
   }, [])
 
   const handleChange = useCallback(
@@ -199,8 +204,7 @@ Do you want to retry the upload?`
                             void upload.value?.abort()
                             isUploadRunning.value = false
                           } else {
-                            wasResumed = true
-                            upload.value?.start()
+                            continueUpload()
                             isUploadRunning.value = true
                           }
                         }}

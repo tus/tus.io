@@ -80,6 +80,14 @@ if (currentPage !== '/') {
   <body>
     <Navigation client:load currentPage={currentPage} />
     <slot />
+    <script is:inline>
+      // Queue events until the Plausible script has loaded.
+      window.plausible =
+        window.plausible ||
+        function () {
+          ;(window.plausible.q = window.plausible.q || []).push(arguments)
+        }
+    </script>
     <script
       defer
       data-domain="tus.io"

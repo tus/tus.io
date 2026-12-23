@@ -20,6 +20,11 @@ export const GET: APIRoute = async () => {
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
     .slice(0, 5)
 
+  const protocol = (await getCollection('protocols')).find(
+    ({ data }) => !data.version_outdated,
+  )
+  if (!protocol) throw new Error('Missing current protocol version')
+
   const list = (subtypes: string[]) =>
     official
       .filter(({ data }) => data.subtype && subtypes.includes(data.subtype))
@@ -33,7 +38,7 @@ export const GET: APIRoute = async () => {
 
 > tus is an open protocol for resumable file uploads over HTTP. An interrupted upload continues where it stopped, without sending the already uploaded data again.
 
-The current version of the protocol is 1.0.x. The protocol and the official implementations are open source under the MIT license.
+The current version of the protocol is ${protocol.data.version}. The protocol and the official implementations are open source under the MIT license.
 
 ## Documentation
 
