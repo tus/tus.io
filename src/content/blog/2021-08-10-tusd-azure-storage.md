@@ -1,5 +1,8 @@
 ---
 title: 'Uploading files to Azure Storage using tusd'
+meta_description:
+  'tusd can now store resumable uploads in Azure Blob Storage, next to local
+  disk, AWS S3 and Google Cloud Storage. Learn how to set it up.'
 author: acconut
 date: 2021-08-10
 ---

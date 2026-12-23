@@ -1,5 +1,8 @@
 ---
 title: 'tusd is now available in Nix package manager'
+meta_description:
+  'tusd, the reference server for resumable uploads with tus, is now available
+  in the Nix package manager. Learn how to install and run it.'
 author: acconut
 date: 2025-05-20
 ---

@@ -80,11 +80,36 @@ if (currentPage !== '/') {
   <body>
     <Navigation client:load currentPage={currentPage} />
     <slot />
+    <script is:inline>
+      // Queue events until the Plausible script has loaded.
+      window.plausible =
+        window.plausible ||
+        function () {
+          ;(window.plausible.q = window.plausible.q || []).push(arguments)
+        }
+    </script>
     <script
       defer
       data-domain="tus.io"
       src="https://plausible.io/js/script.js"
       is:inline></script>
+
+    <script>
+      import { trackEvent } from '@/lib/trackEvent'
+
+      function trackImplementationChoice(event: MouseEvent) {
+        // `auxclick` also fires for the right mouse button.
+        if (event.button > 1 || !(event.target instanceof Element)) return
+        const link = event.target.closest<HTMLElement>('[data-implementation]')
+        const implementation = link?.dataset.implementation
+        if (implementation) {
+          trackEvent('Implementation chosen', { implementation })
+        }
+      }
+
+      document.addEventListener('click', trackImplementationChoice)
+      document.addEventListener('auxclick', trackImplementationChoice)
+    </script>
 
     <script>
       // We used to have URLs ending in .html, but switched to clean URLs.

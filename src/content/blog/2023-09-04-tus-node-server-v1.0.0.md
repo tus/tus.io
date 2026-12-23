@@ -2,6 +2,9 @@
 title:
   'tus Node.js server 1.0.0: new packages, rewritten in TypeScript, and much
   more'
+meta_description:
+  'The tus server for Node.js reaches 1.0. It is rewritten in TypeScript and
+  split into separate packages, with a new system for events and hooks.'
 author: murderlon
 date: 2023-09-04
 ---

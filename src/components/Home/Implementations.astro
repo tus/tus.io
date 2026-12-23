@@ -17,7 +17,7 @@ const implementations = sortBy(
   {
     implementations.map((d) => (
       <article class={'implementation'}>
-        <a href={d.data.href}>
+        <a href={d.data.href} data-implementation={d.data.name}>
           {d.data.icon && (
             <img
               src={`/images/${d.data.icon}.svg`}

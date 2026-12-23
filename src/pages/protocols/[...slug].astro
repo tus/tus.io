@@ -24,12 +24,13 @@ const currentVersion = (
 )[0].data.version
 
 const { protocol } = Astro.props
-const { version, version_outdated } = protocol.data
+const { description, version, version_outdated } = protocol.data
 const { Content } = await render(protocol)
 ---
 
 <ProtocolLayout
   title="Protocol"
+  description={`Version ${version}. ${description}`}
   selectedVersion={version}
   currentVersion={currentVersion}
   noindex={version_outdated}

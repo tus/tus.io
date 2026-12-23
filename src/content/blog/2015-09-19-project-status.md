@@ -1,5 +1,8 @@
 ---
 title: Project Status
+meta_description:
+  'Where tus stands in September 2015: finalizing the 1.0 protocol, updated
+  official implementations, a new website design and a rebuilt demo.'
 author: kvz
 redirect_from: /blog/2015/09/19/project-status/
 date: 2015-09-19

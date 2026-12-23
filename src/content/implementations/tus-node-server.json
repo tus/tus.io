@@ -7,7 +7,7 @@
     }
   ],
   "name": "tus-node-server",
-  "description": "<strong>Node.js</strong> tus server, standalone or integrable in any framework, with disk, S3, and GGC stores. ",
+  "description": "<strong>Node.js</strong> tus server, standalone or integrable in any framework, with disk, S3, and GCS stores. ",
   "license": "MIT",
   "subtype": "server",
   "type": "official"
