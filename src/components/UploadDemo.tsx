@@ -3,6 +3,7 @@ import ago from 's-ago'
 import { signal } from '@preact/signals'
 import { useCallback, useId } from 'preact/hooks'
 import type { ChangeEvent } from 'preact/compat'
+import { demoUploadOptions } from '@/lib/demoUploadOptions'
 import { trackEvent } from '@/lib/trackEvent'
 import styles from './UploadDemo.module.css'
 import prettyBytes from 'pretty-bytes'
@@ -98,7 +99,7 @@ Do you want to retry the upload?`
       console.log('demo: selected file', file)
 
       const options = {
-        endpoint: 'https://tusd.tusdemo.net/files/',
+        ...demoUploadOptions,
         metadata: {
           filename: file.name,
           filetype: file.type,
