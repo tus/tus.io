@@ -8,7 +8,11 @@ const { implementation } = Astro.props
 ---
 
 <li>
-  <a class="title" href={implementation.data.href}>
+  <a
+    class="title"
+    href={implementation.data.href}
+    data-implementation={implementation.data.name}
+  >
     {implementation.data.name}
   </a>{' '}
   <div class="author">

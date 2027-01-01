@@ -1,6 +1,9 @@
 ---
 title:
   'tus Node.js server 2.0.0: integrate in all meta-frameworks and JS runtimes'
+meta_description:
+  'The tus server for Node.js 2.0 runs in all meta-frameworks and Node.js
+  compatible runtimes. It is ESM-only and requires Node.js 20.19 or later.'
 author: murderlon
 date: 2025-03-25
 ---

@@ -1,5 +1,8 @@
 ---
 title: 'Standardizing Resumable Uploads with the IETF'
+meta_description:
+  'We are working with the IETF HTTP working group to turn resumable uploads
+  into an official internet standard. Read about the latest progress.'
 author: acconut
 redirect_from: /blog/2023/08/09/resumable-uploads-ieft/
 date: 2023-08-09

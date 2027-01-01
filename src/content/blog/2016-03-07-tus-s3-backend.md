@@ -1,5 +1,8 @@
 ---
 title: 'S3 as a Storage Back-End'
+meta_description:
+  'The tusd server can now store uploads on AWS S3. Learn how multipart uploads
+  make this possible and which limitations of S3 to keep in mind.'
 author: acconut
 redirect_from: /blog/2016/03/07/tus-s3-backend/
 date: 2016-03-07

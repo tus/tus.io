@@ -1,5 +1,8 @@
 ---
 title: 'Announcing the tus Advisory Group'
+meta_description:
+  'Meet the tus Advisory Group, community contributors who discuss the direction
+  of the tus protocol in the open. Learn who is in it and how to join.'
 author: acconut
 redirect_from: /blog/2020/11/12/tus-advisory-group/
 date: 2020-11-12
