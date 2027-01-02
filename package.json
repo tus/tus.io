@@ -31,7 +31,7 @@
     "@typescript-eslint/eslint-plugin": "^6.5.0",
     "@typescript-eslint/parser": "^6.5.0",
     "autoprefixer": "^10.7.1",
-    "concurrently": "^8.2.2",
+    "concurrently": "^10.1.0",
     "cssnano": "^7.1.2",
     "eslint": "^8.48.0",
     "eslint-config-prettier": "^9.1.0",
